@@ -40,15 +40,13 @@ dependents (in that order).
 currently, for the sake of coding this fast,
 the function does not generate values for
 -corequisites
--terms
 -frequency of offering
 
-i will at least add terms but i'm sleepy rn
 """
 def course_gen(size):
     courses = {}
     for i in range(size):
-        courses[str(i)] = {'id':str(i), 'credits':int(random.triangular(1, 5, 4)), 'prerequisites':gen_prerecs(i), 'corequisites':[], 'terms':['Fall','Spring'], 'offered':'annual', 'meeting_times':[gen_meet()], 'priority':int(random.triangular(1, 3, 1)), 'dependents':[]}
+        courses[str(i)] = {'id':str(i), 'credits':int(random.triangular(1, 5, 4)), 'prerequisites':gen_prerecs(i), 'corequisites':[], 'terms':random.choice([['Fall','Spring'], ['Fall'], ['Spring']]), 'offered':'annual', 'meeting_times':[gen_meet()], 'priority':int(random.triangular(1, 3, 1)), 'dependents':[]}
         for j in courses[str(i)]['prerequisites']:
             if str(i) not in courses[str(j)]['dependents']:
                 courses[str(j)]['dependents'].append(str(i))
