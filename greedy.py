@@ -1,5 +1,6 @@
 import csv
 import ast
+import time
 
 
 def read_csv(name: str):
@@ -205,7 +206,7 @@ def get_coreq_bundle(course_id, catalog, completed, already_in_sem, current_term
     return bundle
 
 
-def greedy_schedule(catalog, max_semesters=8, max_credits_per_sem=16):
+def greedy_schedule(catalog, max_semesters=30, max_credits_per_sem=16):
     """Schedules courses greedily by priority (1 before 2) while enforcing corequisites."""
     completed = set()
     semester_plans = []
@@ -279,8 +280,10 @@ def greedy_schedule(catalog, max_semesters=8, max_credits_per_sem=16):
     return semester_plans, completed
 
 
+
 if __name__ == "__main__":
-    catalog = load_catalog(read_csv("cs_courses.csv"))
+    start = time.perf_counter()
+    catalog = load_catalog(read_csv("courses_50.csv"))
     plan, completed = greedy_schedule(catalog)
 
     for sem_info in plan:
@@ -302,3 +305,5 @@ if __name__ == "__main__":
     unmet = all_courses - completed
     if unmet:
         print(f"{len(unmet)} Leftover: {sorted(unmet)}")
+    end = time.perf_counter()
+    print("Execution time:", end - start, "seconds")

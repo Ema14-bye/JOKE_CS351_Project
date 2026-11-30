@@ -7,15 +7,16 @@ generates a list of random length between 0 and val_to
 of random unique numbers between 0 and val_to
 """
 def gen_prerecs(val_to: int):
+    if val_to <= 0:
+        return []
     l_out = []
     num = int(random.triangular(0, val_to, 0))
-    for i in range(num):
-        req = str(int(random.randint(0, val_to-1)))
+    for _ in range(num):
+        req = [str(random.randint(0, val_to - 1))]
         while req in l_out:
-            req = str(int(random.randint(0, val_to-1)))
+            req = [str(random.randint(0, val_to - 1))]
         l_out.append(req)
     return l_out
-
 """
 gen_meet():
 
@@ -43,12 +44,25 @@ the function does not generate values for
 -frequency of offering
 
 """
+
+
 def course_gen(size):
     courses = {}
     for i in range(size):
-        courses[str(i)] = {'id':str(i), 'credits':int(random.triangular(1, 5, 4)), 'prerequisites':gen_prerecs(i), 'corequisites':[], 'terms':random.choice([['Fall','Spring'], ['Fall'], ['Spring']]), 'offered':'annual', 'meeting_times':[gen_meet()], 'priority':int(random.triangular(1, 3, 1)), 'dependents':[]}
-        for j in courses[str(i)]['prerequisites']:
-            if str(i) not in courses[str(j)]['dependents']:
-                courses[str(j)]['dependents'].append(str(i))
+        courses[str(i)] = {
+            "id": str(i),
+            "credits": int(random.triangular(1, 5, 4)),
+            "prerequisites": gen_prerecs(i),
+            "corequisites": [],
+            "terms": random.choice([["Fall", "Spring"], ["Fall"], ["Spring"]]),
+            "offered": "annual",
+            "meeting_times": [gen_meet()],
+            "priority": int(random.triangular(1, 3, 1)),
+            "dependents": [],
+        }
+        for prereq_group in courses[str(i)]["prerequisites"]:
+            for prereq_id in prereq_group:
+                if str(i) not in courses[prereq_id]["dependents"]:
+                    courses[prereq_id]["dependents"].append(str(i))
 
     return courses
